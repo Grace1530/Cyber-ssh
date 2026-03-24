@@ -1,0 +1,21 @@
+import re
+from collections import defaultdict
+counts = {}
+counts["1.1.1.1"] += 1   # ERROR if key not exists
+log_file = "/var/log/auth.log"
+failed_attempts = defaultdict(int)
+{
+  "192.168.1.10": 3,
+  "10.0.0.5": 7
+}
+with open(log_file, "r") as file:
+	    for line in file:
+		        if "Failed password" in line:
+				            ip_match = re.search(r"from (\d+\.\d+\.\d+\.\d+)", line)
+					            if ip_match:
+                ip = ip_match.group(1)
+                failed_attempts[ip] += 1
+							print("\nSuspicious Login Attempts:\n")
+						for ip, count in failed_attempts.items():
+    if count > 3:
+        print(f"IP: {ip} | Failed Attempts: {count}")
